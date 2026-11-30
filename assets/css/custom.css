@@ -7,13 +7,16 @@
   --ld9-font-heading: 'Plus Jakarta Sans', 'Poppins', sans-serif;
   --ld9-font-mono: 'JetBrains Mono', monospace;
   --ld9-accent: #1d4ed8;
+  --ld9-link: #60a5fa;
+  --ld9-link-hover: #93c5fd;
+  --ld9-link-active: #bfdbfe;
   --ld9-accent-hover: #1e40af;
   --ld9-accent-active: #172554;
-  --ld9-bg-card: #ffffff;
-  --ld9-bg-soft: #f4f7fc;
-  --ld9-border: #cbd5e1;
-  --ld9-text: #1e293b;
-  --ld9-heading: #0f172a;
+  --ld9-bg-card: #111827;
+  --ld9-bg-soft: #1e293b;
+  --ld9-border: #334155;
+  --ld9-text: #e2e8f0;
+  --ld9-heading: #f8fafc;
 }
 
 /* 2. Tipografija: šriftų šeima, h1-h6 ir pastraipos */
@@ -40,7 +43,7 @@ h1, h2, h3, h4, h5, h6 {
 #portfolio h2 {
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--ld9-accent);
+  color: var(--ld9-link);
   margin-bottom: 0.75rem;
 }
 
@@ -75,7 +78,7 @@ p {
 /* 3. Nuorodos ir mygtukai (:hover, :active) */
 main a:not(.btn):not(.scroll-top),
 footer a:not(.btn):not(.scroll-top) {
-  color: var(--ld9-accent);
+  color: var(--ld9-link);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 500;
@@ -84,13 +87,13 @@ footer a:not(.btn):not(.scroll-top) {
 
 main a:not(.btn):not(.scroll-top):hover,
 footer a:not(.btn):not(.scroll-top):hover {
-  color: var(--ld9-accent-hover);
+  color: var(--ld9-link-hover);
   text-decoration-thickness: 2px;
 }
 
 main a:not(.btn):not(.scroll-top):active,
 footer a:not(.btn):not(.scroll-top):active {
-  color: var(--ld9-accent-active);
+  color: var(--ld9-link-active);
 }
 
 .btn,
@@ -145,7 +148,7 @@ section .content-box {
   border: 1px solid var(--ld9-border);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
 /* 5. Du pasirinkti komponentai (tik išvaizda, >= 3 savybės kiekvienam) */
@@ -191,7 +194,7 @@ section .content-box {
   top: 0;
   font-family: var(--ld9-font-mono);
   font-weight: 700;
-  color: var(--ld9-accent);
+  color: var(--ld9-link);
 }
 
 /* Nenumeruotas sąrašas su pseudo-elementu */
@@ -211,7 +214,7 @@ section .content-box {
   position: absolute;
   left: 0.2rem;
   top: 0;
-  color: var(--ld9-accent);
+  color: var(--ld9-link);
   font-weight: 700;
 }
 
@@ -224,7 +227,7 @@ section .content-box {
   margin-left: 0.75rem;
   padding: 0.65rem 0.9rem 0.65rem 1.75rem;
   background-color: var(--ld9-bg-soft);
-  border-left: 3px solid #0284c7;
+  border-left: 3px solid #38bdf8;
   border-radius: 0 10px 10px 0;
   list-style-type: circle;
 }
@@ -242,16 +245,16 @@ section .content-box {
   background-color: var(--ld9-bg-card);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
 #services table.ld8-table thead th {
-  background-color: #0f172a;
+  background-color: var(--ld9-accent);
   color: #f8fafc;
   font-weight: 700;
   padding: 14px 16px;
   text-align: center;
-  border-bottom: 3px solid var(--ld9-accent);
+  border-bottom: 3px solid var(--ld9-link);
 }
 
 #services table.ld8-table tbody td {
@@ -259,41 +262,50 @@ section .content-box {
   text-align: center;
   vertical-align: middle;
   color: var(--ld9-text);
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #334155;
   transition: background-color 0.2s ease;
 }
 
 #services table.ld8-table tbody tr:nth-child(even) td {
-  background-color: #f8fafc;
+  background-color: #1e293b;
 }
 
 #services table.ld8-table tbody tr:hover td {
-  background-color: #dbeafe;
+  background-color: #1e3a8a;
 }
 /* =========================================================
-   KONTRASTO PATAISYMAI (resume.html ir services.html)
+   KONTRASTAS: šablonas tamsus, todėl tekstas šviesus
    ========================================================= */
 
-/* Tamsus tekstas baltuose / šviesiuose #resume blokuose */
+/* Puslapio antraštė (tamsus fonas) */
+.page-title h1,
+.hero h2 {
+  color: var(--ld9-heading);
+}
+
+.page-title p,
+.hero p {
+  color: #cbd5e1;
+}
+
+.hero p span {
+  color: var(--ld9-link);
+}
+
+/* #resume blokai */
 #resume .resume-item,
-#resume .resume-item h4,
 #resume .resume-item h5,
 #resume .resume-item p,
 #resume .resume-item li {
-  color: #0f172a;
+  color: var(--ld9-text);
 }
 
 #resume .resume-item h4 {
-  color: #1d4ed8;
+  color: var(--ld9-link);
 }
 
-/* Tamsus tekstas įdėtiniame sąraše (#services) */
-#services ul.ld8-unordered-list ul,
-#services ol.ld8-ordered-list ul,
+/* Įdėtinis sąrašas (#services) */
 #services ul.ld8-unordered-list ul li,
 #services ol.ld8-ordered-list ul li {
-  color: #0f172a;
-}
-body.about-page #preloader {
-  display: none;
+  color: var(--ld9-text);
 }
