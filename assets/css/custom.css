@@ -248,6 +248,19 @@ section .content-box {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
+/* Bootstrap .table pagal nutylėjimą duoda baltą foną – perrašome tamsiu */
+#services table.ld8-table {
+  --bs-table-bg: var(--ld9-bg-card);
+  --bs-table-color: var(--ld9-text);
+  --bs-table-border-color: var(--ld9-border);
+  --bs-table-hover-bg: #1e3a8a;
+  --bs-table-hover-color: #ffffff;
+}
+
+#services table.ld8-table tbody td {
+  background-color: var(--ld9-bg-card);
+}
+
 #services table.ld8-table thead th {
   background-color: var(--ld9-accent);
   color: #f8fafc;
