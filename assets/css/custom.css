@@ -171,20 +171,20 @@ section .content-box {
    ========================================================= */
 
 /* Numeruotas sąrašas su skaitikliais */
-ol.ld8-ordered-list {
+#services ol.ld8-ordered-list {
   counter-reset: ld8-counter;
   list-style: none;
   padding-left: 0;
 }
 
-ol.ld8-ordered-list > li {
+#services ol.ld8-ordered-list > li {
   counter-increment: ld8-counter;
   position: relative;
   padding-left: 2.3rem;
   margin-bottom: 0.65rem;
 }
 
-ol.ld8-ordered-list > li::before {
+#services ol.ld8-ordered-list > li::before {
   content: counter(ld8-counter) ".";
   position: absolute;
   left: 0;
@@ -195,18 +195,18 @@ ol.ld8-ordered-list > li::before {
 }
 
 /* Nenumeruotas sąrašas su pseudo-elementu */
-ul.ld8-unordered-list {
+#services ul.ld8-unordered-list {
   list-style: none;
   padding-left: 0;
 }
 
-ul.ld8-unordered-list > li {
+#services ul.ld8-unordered-list > li {
   position: relative;
   padding-left: 1.5rem;
   margin-bottom: 0.55rem;
 }
 
-ul.ld8-unordered-list > li::before {
+#services ul.ld8-unordered-list > li::before {
   content: "▸";
   position: absolute;
   left: 0.2rem;
@@ -216,10 +216,10 @@ ul.ld8-unordered-list > li::before {
 }
 
 /* Įdėtinis sąrašas (Nested List) */
-ol.ld8-ordered-list ul,
-ul.ld8-unordered-list ul,
-ol.ld8-ordered-list ol,
-ul.ld8-unordered-list ol {
+#services ol.ld8-ordered-list ul,
+#services ul.ld8-unordered-list ul,
+#services ol.ld8-ordered-list ol,
+#services ul.ld8-unordered-list ol {
   margin-top: 0.5rem;
   margin-left: 0.75rem;
   padding: 0.65rem 0.9rem 0.65rem 1.75rem;
@@ -229,8 +229,13 @@ ul.ld8-unordered-list ol {
   list-style-type: circle;
 }
 
+#services ol.ld8-ordered-list ul > li::before,
+#services ul.ld8-unordered-list ul > li::before {
+  content: none;
+}
+
 /* Lentelė */
-table.ld8-table {
+#services table.ld8-table {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
@@ -240,7 +245,7 @@ table.ld8-table {
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 
-table.ld8-table thead th {
+#services table.ld8-table thead th {
   background-color: #0f172a;
   color: #f8fafc;
   font-weight: 700;
@@ -249,18 +254,19 @@ table.ld8-table thead th {
   border-bottom: 3px solid var(--ld9-accent);
 }
 
-table.ld8-table tbody td {
+#services table.ld8-table tbody td {
   padding: 14px 16px;
   text-align: center;
   vertical-align: middle;
+  color: var(--ld9-text);
   border-bottom: 1px solid #e2e8f0;
   transition: background-color 0.2s ease;
 }
 
-table.ld8-table tbody tr:nth-child(even) {
+#services table.ld8-table tbody tr:nth-child(even) td {
   background-color: #f8fafc;
 }
 
-table.ld8-table tbody tr:hover {
+#services table.ld8-table tbody tr:hover td {
   background-color: #dbeafe;
 }
