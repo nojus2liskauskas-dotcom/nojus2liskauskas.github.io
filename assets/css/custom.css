@@ -1,1 +1,266 @@
+/* =========================================================
+   9 LD – PRIVALOMA UŽDUOTIS (assets/css/custom.css)
+   ========================================================= */
 
+:root {
+  --ld9-font-sans: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+  --ld9-font-heading: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  --ld9-font-mono: 'JetBrains Mono', monospace;
+  --ld9-accent: #1d4ed8;
+  --ld9-accent-hover: #1e40af;
+  --ld9-accent-active: #172554;
+  --ld9-bg-card: #ffffff;
+  --ld9-bg-soft: #f4f7fc;
+  --ld9-border: #cbd5e1;
+  --ld9-text: #1e293b;
+  --ld9-heading: #0f172a;
+}
+
+/* 2. Tipografija: šriftų šeima, h1-h6 ir pastraipos */
+body {
+  font-family: var(--ld9-font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ld9-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ld9-font-heading);
+  letter-spacing: -0.02em;
+  color: var(--ld9-heading);
+}
+
+.page-title h1 {
+  font-size: 2.35rem;
+  font-weight: 800;
+}
+
+#about h2,
+#resume h2,
+#portfolio h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ld9-accent);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+h5 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+h6 {
+  font-family: var(--ld9-font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ld9-text);
+}
+
+/* 3. Nuorodos ir mygtukai (:hover, :active) */
+main a:not(.btn):not(.scroll-top),
+footer a:not(.btn):not(.scroll-top) {
+  color: var(--ld9-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+main a:not(.btn):not(.scroll-top):hover,
+footer a:not(.btn):not(.scroll-top):hover {
+  color: var(--ld9-accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+main a:not(.btn):not(.scroll-top):active,
+footer a:not(.btn):not(.scroll-top):active {
+  color: var(--ld9-accent-active);
+}
+
+.btn,
+button,
+input[type="submit"] {
+  background-color: var(--ld9-accent);
+  border-color: var(--ld9-accent);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover {
+  background-color: var(--ld9-accent-hover);
+  border-color: var(--ld9-accent-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.22);
+}
+
+.btn:active,
+button:active,
+input[type="submit"]:active {
+  background-color: var(--ld9-accent-active);
+  border-color: var(--ld9-accent-active);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* 4. Skilčių („Apie“, „Patirtis“, „Atlikti darbai“) tarpai ir blokų apipavidalinimas */
+section#about.about.section,
+section#resume.resume.section,
+section#portfolio.portfolio.section,
+section[id*="apie" i],
+section[id*="patirtis" i],
+section[id*="darbai" i] {
+  margin-top: 32px;
+  margin-bottom: 32px;
+  padding-top: 44px;
+  padding-bottom: 44px;
+}
+
+section#about .container > .row,
+section#resume .resume-item,
+section#portfolio .portfolio-item,
+section .content-box {
+  background-color: var(--ld9-bg-card);
+  border: 1px solid var(--ld9-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* 5. Du pasirinkti komponentai (tik išvaizda, >= 3 savybės kiekvienam) */
+/* Komponentas 1: Navigacijos juosta (#navmenu) */
+#navmenu > ul {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 6px 14px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+}
+
+/* Komponentas 2: „Į viršų“ mygtukas (#scroll-top) */
+#scroll-top.scroll-top {
+  background-color: var(--ld9-accent);
+  border: 2px solid #93c5fd;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.3);
+}
+
+/* =========================================================
+   9 LD – PAPILDOMA UŽDUOTIS (8 LD sąrašai ir lentelė)
+   ========================================================= */
+
+/* Numeruotas sąrašas su skaitikliais */
+ol.ld8-ordered-list {
+  counter-reset: ld8-counter;
+  list-style: none;
+  padding-left: 0;
+}
+
+ol.ld8-ordered-list > li {
+  counter-increment: ld8-counter;
+  position: relative;
+  padding-left: 2.3rem;
+  margin-bottom: 0.65rem;
+}
+
+ol.ld8-ordered-list > li::before {
+  content: counter(ld8-counter) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--ld9-font-mono);
+  font-weight: 700;
+  color: var(--ld9-accent);
+}
+
+/* Nenumeruotas sąrašas su pseudo-elementu */
+ul.ld8-unordered-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.ld8-unordered-list > li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.55rem;
+}
+
+ul.ld8-unordered-list > li::before {
+  content: "▸";
+  position: absolute;
+  left: 0.2rem;
+  top: 0;
+  color: var(--ld9-accent);
+  font-weight: 700;
+}
+
+/* Įdėtinis sąrašas (Nested List) */
+ol.ld8-ordered-list ul,
+ul.ld8-unordered-list ul,
+ol.ld8-ordered-list ol,
+ul.ld8-unordered-list ol {
+  margin-top: 0.5rem;
+  margin-left: 0.75rem;
+  padding: 0.65rem 0.9rem 0.65rem 1.75rem;
+  background-color: var(--ld9-bg-soft);
+  border-left: 3px solid #0284c7;
+  border-radius: 0 10px 10px 0;
+  list-style-type: circle;
+}
+
+/* Lentelė */
+table.ld8-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background-color: var(--ld9-bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+table.ld8-table thead th {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-weight: 700;
+  padding: 14px 16px;
+  text-align: center;
+  border-bottom: 3px solid var(--ld9-accent);
+}
+
+table.ld8-table tbody td {
+  padding: 14px 16px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.2s ease;
+}
+
+table.ld8-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+table.ld8-table tbody tr:hover {
+  background-color: #dbeafe;
+}
