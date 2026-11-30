@@ -270,3 +270,30 @@ section .content-box {
 #services table.ld8-table tbody tr:hover td {
   background-color: #dbeafe;
 }
+/* =========================================================
+   KONTRASTO PATAISYMAI (resume.html ir services.html)
+   ========================================================= */
+
+/* Tamsus tekstas baltuose / šviesiuose #resume blokuose */
+#resume .resume-item,
+#resume .resume-item h4,
+#resume .resume-item h5,
+#resume .resume-item p,
+#resume .resume-item li {
+  color: #0f172a;
+}
+
+#resume .resume-item h4 {
+  color: #1d4ed8;
+}
+
+/* Tamsus tekstas įdėtiniame sąraše (#services) */
+#services ul.ld8-unordered-list ul,
+#services ol.ld8-ordered-list ul,
+#services ul.ld8-unordered-list ul li,
+#services ol.ld8-ordered-list ul li {
+  color: #0f172a;
+}
+body.about-page #preloader {
+  display: none;
+}
