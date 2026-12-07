@@ -625,3 +625,131 @@ section#about .container {
     animation: none;
   }
 }
+
+/* =========================================================
+   11 LD – Kontaktų formos stilius
+   ========================================================= */
+.contact .ld11-form {
+  background-color: var(--ld9-bg-card);
+  border: 1px solid var(--ld9-border);
+  border-radius: 16px;
+  padding: 30px;
+  margin-top: 30px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.ld11-form .form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ld9-heading);
+  margin-bottom: 6px;
+}
+
+.ld11-form .form-control {
+  background-color: var(--ld9-bg-soft);
+  border: 1px solid var(--ld9-border);
+  border-radius: 10px;
+  color: var(--ld9-text);
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ld11-form .form-control::placeholder {
+  color: #64748b;
+}
+
+.ld11-form .form-control:focus {
+  background-color: var(--ld9-bg-soft);
+  color: var(--ld9-text);
+  border-color: var(--ld9-link);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+/* Validacija: raudonas / žalias rėmelis */
+.ld11-form .form-control.is-invalid {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+}
+
+.ld11-form .form-control.is-valid {
+  border-color: #34d399;
+}
+
+.ld11-error {
+  min-height: 1.2rem;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #f87171;
+}
+
+.ld11-subtitle {
+  font-size: 1.05rem;
+  margin: 10px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ld9-border);
+  color: var(--ld9-link);
+}
+
+.ld11-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.ld11-buttons button {
+  min-width: 140px;
+}
+
+/* Neaktyvus „Siųsti“ mygtukas */
+.ld11-form button:disabled,
+.ld11-form button:disabled:hover {
+  background-color: #334155;
+  border-color: #334155;
+  color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ld11-form .ld11-btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--ld9-link);
+  color: var(--ld9-link);
+}
+
+.ld11-form .ld11-btn-secondary:hover {
+  background-color: rgba(96, 165, 250, 0.12);
+  border-color: var(--ld9-link-hover);
+  color: var(--ld9-link-hover);
+}
+
+/* Rezultatų blokas po forma */
+.ld11-result {
+  margin-top: 24px;
+  padding: 24px 28px;
+  background-color: var(--ld9-bg-card);
+  border: 1px solid var(--ld9-border);
+  border-left: 4px solid var(--ld9-link);
+  border-radius: 12px;
+}
+
+.ld11-result h4 {
+  color: var(--ld9-link);
+  margin-bottom: 14px;
+}
+
+.ld11-result p {
+  margin-bottom: 4px;
+}
+
+.ld11-result .ld11-average {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ld9-border);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #34d399;
+}
