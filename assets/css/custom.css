@@ -753,3 +753,258 @@ section#about .container {
   font-weight: 700;
   color: #34d399;
 }
+
+/* =========================================================
+   12 LD – Kompetencijų pažangos modulis (skills.html)
+   ========================================================= */
+.ld12-panel {
+  height: 100%;
+  background-color: var(--ld9-bg-card);
+  border: 1px solid var(--ld9-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.ld12-profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.ld12-avatar {
+  width: 140px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.ld12-profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ld12-level {
+  margin: 0;
+  font-family: var(--ld9-font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--ld9-link);
+}
+
+.ld12-rank {
+  margin: 2px 0 4px;
+  font-size: 1.6rem;
+}
+
+.ld12-xp {
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.ld12-progress {
+  height: 14px;
+  background-color: var(--ld9-bg-soft);
+  border: 1px solid var(--ld9-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ld12-progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, var(--ld9-accent), #a78bfa);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.ld12-progress-text {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.ld12-stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.ld12-stat-value {
+  display: block;
+  font-family: var(--ld9-font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--ld9-heading);
+}
+
+.ld12-stat-label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.ld12-heading {
+  margin-bottom: 16px;
+  color: var(--ld9-link);
+}
+
+/* Pasiekimai: užrakinti blankūs, atrakinti ryškūs */
+.ld12-achievement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px dashed var(--ld9-border);
+  background-color: var(--ld9-bg-card);
+  transition: opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ld12-achievement i {
+  font-size: 1.8rem;
+}
+
+.ld12-achievement-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ld12-achievement-desc {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.ld12-achievement.is-locked {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.ld12-achievement.is-locked i {
+  color: #94a3b8;
+}
+
+.ld12-achievement.is-unlocked {
+  border: 1px solid #fbbf24;
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.25);
+}
+
+.ld12-achievement.is-unlocked i,
+.ld12-achievement.is-unlocked .ld12-achievement-desc {
+  color: #fbbf24;
+}
+
+/* Kanban lenta */
+.ld12-column {
+  height: 100%;
+  min-height: 200px;
+  padding: 18px;
+  border-radius: 16px;
+  background-color: rgba(17, 24, 39, 0.85);
+  border: 1px solid var(--ld9-border);
+  border-top: 4px solid #94a3b8;
+}
+
+.ld12-column-mokomasi {
+  border-top-color: #fbbf24;
+}
+
+.ld12-column-atlikta {
+  border-top-color: #34d399;
+}
+
+.ld12-column h5 {
+  margin-bottom: 14px;
+}
+
+.ld12-empty {
+  font-size: 0.9rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+.ld12-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--ld9-bg-soft);
+  border: 1px solid var(--ld9-border);
+  animation: ld12-card-in 0.3s ease;
+}
+
+@keyframes ld12-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ld12-card-name {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ld9-heading);
+}
+
+.ld12-card-xp {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--ld9-font-mono);
+  font-size: 0.8rem;
+  color: #34d399;
+  background-color: rgba(52, 211, 153, 0.12);
+}
+
+.ld12-select {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ld9-border);
+  background-color: var(--ld9-bg-card);
+  color: var(--ld9-text);
+}
+
+.ld12-select:focus {
+  outline: none;
+  border-color: var(--ld9-link);
+}
+
+.ld12-reset.ld12-reset {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  background-color: transparent;
+  border: 1px solid var(--ld9-border);
+  color: #94a3b8;
+}
+
+.ld12-reset.ld12-reset:hover {
+  background-color: var(--ld9-bg-soft);
+  border-color: var(--ld9-link);
+  color: var(--ld9-link);
+  box-shadow: none;
+}
+
+@media (max-width: 575px) {
+  .ld12-profile {
+    flex-direction: column;
+    text-align: center;
+  }
+  .ld12-stats {
+    flex-wrap: wrap;
+  }
+}
+
+/* 12 LD: meniu papildytas nauju punktu – vardas logotipe lieka vienoje eilutėje */
+.header .logo h1.sitename {
+  white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  #navmenu > ul > li {
+    padding: 14px 0 14px 18px;
+  }
+}
