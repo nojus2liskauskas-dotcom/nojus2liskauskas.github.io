@@ -322,3 +322,306 @@ section .content-box {
 #services ol.ld8-ordered-list ul li {
   color: var(--ld9-text);
 }
+
+/* =========================================================
+   10 LD – PRIVALOMA UŽDUOTIS: CSS animacijos
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. Dvi naujos @keyframes animacijos
+   --------------------------------------------------------- */
+
+/* 1a animacija: socialinių tinklų ikonėlių „šokinėjimas“.
+   4 būsenos (0%, 30%, 60%, 100%), keičiamos 3 savybės:
+   transform, color ir text-shadow. */
+@keyframes ld10-social-bounce {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    color: var(--ld9-text);
+    text-shadow: none;
+  }
+  30% {
+    transform: translateY(-8px) rotate(-10deg) scale(1.15);
+    color: var(--ld9-link);
+    text-shadow: 0 0 10px rgba(96, 165, 250, 0.7);
+  }
+  60% {
+    transform: translateY(2px) rotate(8deg) scale(0.95);
+    color: var(--ld9-link-hover);
+    text-shadow: 0 0 4px rgba(147, 197, 253, 0.5);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    color: var(--ld9-text);
+    text-shadow: none;
+  }
+}
+
+.hero .social-links a i,
+.footer .social-links a i {
+  display: inline-block;
+  animation: ld10-social-bounce 2.8s ease-in-out infinite;
+}
+
+/* Antra ikonėlė pradeda vėliau, kad judėtų „banga“ */
+.hero .social-links a:nth-child(2) i,
+.footer .social-links a:nth-child(2) i {
+  animation-delay: 0.4s;
+}
+
+/* 1b animacija: „Į viršų“ mygtuko pulsuojantis švytėjimas
+   (keičiamos box-shadow ir border-color savybės) */
+@keyframes ld10-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.6);
+    border-color: #93c5fd;
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(96, 165, 250, 0);
+    border-color: var(--ld9-link);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+    border-color: #93c5fd;
+  }
+}
+
+#scroll-top.scroll-top.active {
+  animation: ld10-pulse-ring 2s ease-out infinite;
+}
+
+/* ---------------------------------------------------------
+   2. Krovimo indikatorius (Pulsing Dots) – tik CSS,
+      dekoratyvinis elementas „Paslaugų“ skiltyje
+   --------------------------------------------------------- */
+@keyframes ld10-dot-pulse {
+  0%, 80%, 100% {
+    transform: scale(0.4);
+    opacity: 0.3;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#services .ld10-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 2.5rem;
+  height: 24px;
+}
+
+#services .ld10-loader span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  animation: ld10-dot-pulse 1.4s ease-in-out infinite both;
+}
+
+#services .ld10-loader span:nth-child(1) { animation-delay: -0.32s; }
+#services .ld10-loader span:nth-child(2) { animation-delay: -0.16s; }
+#services .ld10-loader span:nth-child(3) { animation-delay: 0s; }
+
+/* ---------------------------------------------------------
+   3. Animuoti dekoratyviniai pseudo-elementai antraštėms
+      (::before ir ::after, be papildomų HTML elementų)
+   --------------------------------------------------------- */
+
+/* ::after – po antrašte „bėgantis“ gradientinis brūkšnys */
+@keyframes ld10-underline-grow {
+  0% {
+    width: 0;
+    background-position: 0% 50%;
+  }
+  50% {
+    width: 70px;
+    background-position: 100% 50%;
+  }
+  100% {
+    width: 0;
+    background-position: 0% 50%;
+  }
+}
+
+/* ::before – besisukantis ir mirksintis rombas prieš antraštę */
+@keyframes ld10-diamond-spin {
+  0% {
+    transform: translateY(-50%) rotate(45deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-50%) rotate(225deg) scale(0.6);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-50%) rotate(405deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.page-title .heading h1,
+#about .content h2,
+#services h3 {
+  position: relative;
+  padding-left: 22px;
+  padding-bottom: 14px;
+}
+
+.page-title .heading h1 {
+  display: inline-block;
+}
+
+.page-title .heading h1::before,
+#about .content h2::before,
+#services h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 7px);
+  width: 10px;
+  height: 10px;
+  background-color: var(--ld9-link);
+  border-radius: 2px;
+  pointer-events: none;
+  animation: ld10-diamond-spin 3s ease-in-out infinite;
+}
+
+.page-title .heading h1::after,
+#about .content h2::after,
+#services h3::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: 0;
+  height: 4px;
+  width: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #38bdf8, var(--ld9-accent), #a78bfa, #38bdf8);
+  background-size: 300% 100%;
+  pointer-events: none;
+  animation: ld10-underline-grow 4s ease-in-out infinite;
+}
+
+/* =========================================================
+   10 LD – PAPILDOMA UŽDUOTIS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. Animuotas gradientinis fonas „Paslaugų“ skiltyje
+   --------------------------------------------------------- */
+@keyframes ld10-gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+section#services.services.section {
+  background: linear-gradient(-45deg, #0f172a, #1e3a8a, #312e81, #0c4a6e);
+  background-size: 400% 400%;
+  animation: ld10-gradient-shift 15s ease infinite;
+}
+
+/* ---------------------------------------------------------
+   2. Animuotos CSS figūros „Apie“ skiltyje
+      (apskritimas, trikampis, kvadratas)
+   --------------------------------------------------------- */
+@keyframes ld10-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes ld10-scale {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50%      { transform: scale(1.35); opacity: 0.9; }
+}
+
+@keyframes ld10-float {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(14px, -18px) rotate(15deg); }
+  50%  { transform: translate(-6px, -30px) rotate(-10deg); }
+  75%  { transform: translate(-16px, -12px) rotate(8deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+section#about.about.section {
+  position: relative;
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+/* Turinys visada virš figūrų */
+section#about .container {
+  position: relative;
+  z-index: 1;
+}
+
+#about .ld10-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#about .ld10-shape {
+  position: absolute;
+  display: block;
+}
+
+/* Apskritimas – didėjimo (Scaling) animacija */
+#about .ld10-circle {
+  top: 20px;
+  left: 6%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  animation: ld10-scale 3s ease-in-out infinite;
+}
+
+/* Trikampis (iš rėmelių) – sukimosi (Rotating) animacija */
+#about .ld10-triangle {
+  top: 18px;
+  right: 8%;
+  width: 0;
+  height: 0;
+  border-left: 26px solid transparent;
+  border-right: 26px solid transparent;
+  border-bottom: 45px solid rgba(167, 139, 250, 0.75);
+  transform-origin: 50% 66%;
+  animation: ld10-rotate 8s linear infinite;
+}
+
+/* Kvadratas – judėjimo (Floating) animacija */
+#about .ld10-square {
+  bottom: 22px;
+  right: 14%;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--ld9-accent), #38bdf8);
+  opacity: 0.7;
+  animation: ld10-float 6s ease-in-out infinite;
+}
+
+/* Prieinamumas: jei vartotojas išjungęs animacijas – jas sustabdome */
+@media (prefers-reduced-motion: reduce) {
+  .hero .social-links a i,
+  .footer .social-links a i,
+  #scroll-top.scroll-top.active,
+  #services .ld10-loader span,
+  .page-title .heading h1::before,
+  .page-title .heading h1::after,
+  #about .content h2::before,
+  #about .content h2::after,
+  #services h3::before,
+  #services h3::after,
+  section#services.services.section,
+  #about .ld10-shape {
+    animation: none;
+  }
+}
