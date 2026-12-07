@@ -28,7 +28,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- Validacijos taisyklės (papildoma 1 užd.) ---------- */
   const lettersOnly = /^[A-Za-zÀ-žĄČĘĖĮŠŲŪŽąčęėįšųūž]+([ -][A-Za-zÀ-žĄČĘĖĮŠŲŪŽąčęėįšųūž]+)*$/;
-  const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // Leidžiami tik raidės, skaičiai ir . _ % + - (vardo dalyje),
+  // domene – raidės, skaičiai, taškai ir brūkšneliai, pabaigoje bent 2 raidės (pvz. .lt)
+  const emailFormat = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
   function validate(id, value) {
     value = value.trim();
